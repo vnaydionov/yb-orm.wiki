@@ -98,3 +98,4 @@ Element `<many>` for the dependent class may have the following attributes:
 * `key` – The attribute specifies what column to use as a foreign key, may be useful if there's more than one relationship between the two tables.
 
 * `order-by` – Here you can put an SQL expression for `ORDER BY` clause to determine the order in which dependent objects will be selected, e.g. when walking through the collection property at the master object side.
+
