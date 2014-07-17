@@ -11,8 +11,8 @@
 * Для систем на базе Debian GNU/Linux и Ubuntu можно собрать `.deb` пакет.
 
 Используйте [Git](http://git-scm.com/) чтобы получить свежий код из
-репозитория, см. [Git репозиторий проекта YB.ORM](http://code.google.com/p/yb-
-orm/source/checkout), и уже потом использовать Autotools или CMake.
+репозитория, см. [Git репозиторий проекта
+YB.ORM](https://github.com/vnaydionov/yb-orm), и уже потом использовать Autotools или CMake.
 
 Затем вам вероятно захочется настроить тестовую БД, чтобы прогнать тесты и
 примеры, см. **Настройка тестовой БД**.
@@ -301,8 +301,8 @@ Cygwin. Типичная последовательность шагов:
 `acinclude.m4`. Если вы собираете свое приложение с помощью Autotools и
 YB.ORM, можно взять макрос `YB_CHECK_YBORM()` в свой файл `configure.ac`. Это
 добавит опцию `\--with-yborm-root` к вашему скрипту `configure`. Смотрите
-пример: [приложение Auth](http://code.google.com/p/yb-
-orm/source/browse/examples/auth/README.auth).
+пример: [приложение
+Auth](https://github.com/vnaydionov/yb-orm/blob/master/examples/auth/README.auth).
 
 ##  Минимальные требования
 

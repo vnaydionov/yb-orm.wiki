@@ -11,7 +11,7 @@ achieve this.
 * For Debian/Ubuntu based GNU Linux systems there are files to help building a `.deb` package.
 
 Use [Git](http://git-scm.com/) to pull fresh code from repository, see [YB.ORM
-Git repository](http://code.google.com/p/yb-orm/source/checkout), and then use
+Git repository](https://github.com/vnaydionov/yb-orm), and then use
 either Autotools or CMake.
 
 Then you'll probably want to setup a test database to run provided tests and
@@ -291,8 +291,7 @@ The custom macros that `configure` uses are placed in `acinclude.m4` file.
 When you build your own application with Autotools and YB.ORM you can take
 `YB_CHECK_YBORM()` macro to your `configure.ac` file. This will add option
 `\--with-yborm-root` to your `configure` script. See the [Auth
-example](http://code.google.com/p/yb-
-orm/source/browse/examples/auth/README.auth).
+example](https://github.com/vnaydionov/yb-orm/blob/master/examples/auth/README.auth).
 
 ## Minimal requirements
 
