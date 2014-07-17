@@ -41,77 +41,152 @@ extracted at location `c:\yborm-<version>-<compiler name>` by default. The
 description below assumes path `c:\yborm` as a root folder. Upon extraction
 there is the following folder layout:
 
-Path
-
-Description
-
-`c:\yborm`
-
-the root of YB.ORM installation
-
-`c:\yborm\bin`
-
-* `.dll`-files of the library, e. g. `ybutil.dll`, `yborm.dll`.
-
-* `.dll`-files that this build may depend on: `boost_date_time`, `boost_thread`, `cppunit`, `libxml2`, `sqlite3`, misc. runtime 
-
-* some utilities: `iconv.exe`, `xmllint.exe`, `xsltproc.exe`, `sqlite3.exe`
-
-* code-generation utility: **`yborm_gen.exe`**
-
-* environment configuration: **`yborm_env.bat`**
-
-`c:\yborm\build`
-
-build folder for the library itself
-
-`c:\yborm\build-auth`
-
-build folder for the Auth demo
-
-`c:\yborm\build-tut`
-
-build folder for examples from the Tutorial
-
-`c:\yborm\doc`
-
-bits of documentation
-
-`c:\yborm\examples`
-
-compiled examples and tests, schema files, test
-[SQLite3](http://www.sqlite.org/) database, convenience `.bat`-files
-
-`c:\yborm\include`
-
-header files for [SQLite3](http://www.sqlite.org/) and also:
-
-`c:\yborm\include\boost`
-
-\- for [Boost](http://www.boost.org/) version bundled
-
-`c:\yborm\include\cppunit`
-
-\- for [CppUnit](http://sourceforge.net/apps/mediawiki/cppunit/) version
-bundled
-
-`c:\yborm\include\libxml`
-
-\- for [LibXml2](http://www.xmlsoft.org/) version bundled
-
-`c:\yborm\include\yb`
-
-\- **YB.ORM header files**
-
-`c:\yborm\lib`
-
-YB.ORM static libraries, in case of static build, or import libraries, if
-dynamic: **`ybutil.lib`**, **`yborm.lib`** (or `.a`-files for MinGW); also
-here: import libraries for YB.ORM dependencies
-
-`c:\yborm\src`
-
-source code for this version
+<table>
+	<tr>
+		<th>
+			<b>Path</b>
+		</th>
+		<th>
+			<b>Description</b>
+		</th>
+	</tr>
+	<tr>
+		<td>
+			<tt>c:\yborm</tt>
+		</td>
+		<td>
+			the root of YB.ORM installation
+		</td>
+	</tr>
+	<tr>
+		<td>
+			<tt>c:\yborm\bin</tt>
+		</td>
+		<td>
+			<ul>
+				<li><tt>.dll</tt>-files of the library, e. g.
+				<tt>ybutil.dll</tt>, <tt>yborm.dll</tt>.
+				<li><tt>.dll</tt>-files that this build may
+				depend on: <tt>boost_date_time</tt>,
+				<tt>boost_thread</tt>, <tt>cppunit</tt>,
+				<tt>libxml2</tt>, <tt>sqlite3</tt>,
+				misc. runtime 
+				
+				<li>some utilities: <tt>iconv.exe</tt>,
+				<tt>xmllint.exe</tt>, <tt>xsltproc.exe</tt>,
+				<tt>sqlite3.exe</tt> 
+				
+				<li>code-generation utility: <b><tt>yborm_gen.exe</tt></b>
+								
+				<li>environment configuration: <b><tt>yborm_env.bat</tt></b>
+			</ul>
+		</td>
+	</tr>
+	<tr>
+		<td>
+			<tt>c:\yborm\build</tt>
+		</td>
+		<td>
+			build folder for the library itself
+		</td>
+	</tr>
+	<tr>
+		<td>
+			<tt>c:\yborm\build-auth</tt>
+		</td>
+		<td>
+			build folder for the Auth demo
+		</td>
+	</tr>
+	<tr>
+		<td>
+			<tt>c:\yborm\build-tut</tt>
+		</td>
+		<td>
+			build folder for examples from the Tutorial
+		</td>
+	</tr>
+	<tr>
+		<td>
+			<tt>c:\yborm\doc</tt>
+		</td>
+		<td>
+			bits of documentation
+		</td>
+	</tr>
+	<tr>
+		<td>
+			<tt>c:\yborm\examples</tt>
+		</td>
+		<td>
+			compiled examples and tests, schema files, test <a href="http://www.sqlite.org/">SQLite3</a>
+			database, convenience <tt>.bat</tt>-files
+		</td>
+	</tr>
+	<tr>
+		<td>
+			<tt>c:\yborm\include</tt>
+		</td>
+		<td>
+			header files for <a href="http://www.sqlite.org/">SQLite3</a>
+			and also:
+		</td>
+	</tr>
+	<tr>
+		<td>
+			<tt>c:\yborm\include\boost</tt>
+		</td>
+		<td>
+			- for <a href="http://www.boost.org/">Boost</a> version bundled
+		</td>
+	</tr>
+	<tr>
+		<td>
+			<tt>c:\yborm\include\cppunit</tt>
+		</td>
+		<td>
+			- for <a href="http://sourceforge.net/apps/mediawiki/cppunit/">CppUnit</a>
+			version bundled
+		</td>
+	</tr>
+	<tr>
+		<td>
+			<tt>c:\yborm\include\libxml</tt>
+		</td>
+		<td>
+			- for <a href="http://www.xmlsoft.org/">LibXml2</a> version
+			bundled
+		</td>
+	</tr>
+	<tr>
+		<td>
+			<tt>c:\yborm\include\yb</tt>
+		</td>
+		<td>
+			- <b>YB.ORM header files</b>
+		</td>
+	</tr>
+	<tr>
+		<td>
+			<tt>c:\yborm\lib</tt>
+		</td>
+		<td>
+			YB.ORM static libraries, in case of static build, or import
+			libraries, if dynamic: <b><tt>ybutil.lib</tt></b>,
+            <b><tt>yborm.lib</tt></b> (<tt>.a</tt>-files
+			for MinGW); also here: import libraries for YB.ORM dependencies
+		</td>
+	</tr>
+	<tr>
+		<td>
+			<tt>c:\yborm\src</tt>
+		</td>
+		<td>
+			source code for this version 
+			
+		</td>
+	</tr>
+</table>
 
 After unpacking you can run tests and examples from `examples` folder with no
 additional configuration.
