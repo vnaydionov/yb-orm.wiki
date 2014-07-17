@@ -27,8 +27,7 @@ C++ compiler (e.g. MinGW 4.4, MSVC 2013, MSVC 2010, etc.). A Boost-enabled
 package includes all the required components of Boost libraries, whereas Qt-
 enabled one requires you to install proper version of Qt SDK beforehand. By
 default, Boost-enabled version has ODBC as database backend API plus SQLite
-native driver, and Qt-enabled version relies on [QtSql](http://qt-
-project.org/doc/qt-4.8/qtsql.html). Of course, you can still configure YB.ORM
+native driver, and Qt-enabled version relies on [QtSql](http://qt-project.org/doc/qt-4.8/qtsql.html). Of course, you can still configure YB.ORM
 to use your toolkit/compiler/database backend of choice, source code is
 included.
 
@@ -120,7 +119,7 @@ there is the following folder layout:
 			<tt>c:\yborm\examples</tt>
 		</td>
 		<td>
-			compiled examples and tests, schema files, test <a href"http://www.sqlite.org/">SQLite3</a>
+			compiled examples and tests, schema files, test <a href="http://www.sqlite.org/">SQLite3</a>
 			database, convenience <tt>.bat</tt>-files
 		</td>
 	</tr>
@@ -129,7 +128,7 @@ there is the following folder layout:
 			<tt>c:\yborm\include</tt>
 		</td>
 		<td>
-			header files for <a href"http://www.sqlite.org/">SQLite3</a>
+			header files for <a href="http://www.sqlite.org/">SQLite3</a>
 			and also:
 		</td>
 	</tr>
@@ -138,7 +137,7 @@ there is the following folder layout:
 			<tt>c:\yborm\include\boost</tt>
 		</td>
 		<td>
-			- for <a href"http://www.boost.org/">Boost</a> version bundled
+			- for <a href="http://www.boost.org/">Boost</a> version bundled
 		</td>
 	</tr>
 	<tr>
@@ -146,7 +145,7 @@ there is the following folder layout:
 			<tt>c:\yborm\include\cppunit</tt>
 		</td>
 		<td>
-			- for <a href"http://sourceforge.net/apps/mediawiki/cppunit/">CppUnit</a>
+			- for <a href="http://sourceforge.net/apps/mediawiki/cppunit/">CppUnit</a>
 			version bundled
 		</td>
 	</tr>
@@ -155,7 +154,7 @@ there is the following folder layout:
 			<tt>c:\yborm\include\libxml</tt>
 		</td>
 		<td>
-			- for <a href"http://www.xmlsoft.org/">LibXml2</a> version
+			- for <a href="http://www.xmlsoft.org/">LibXml2</a> version
 			bundled
 		</td>
 	</tr>
