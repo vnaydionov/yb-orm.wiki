@@ -126,7 +126,7 @@ Microsoft Windows, обычно распаковывается в папку
 		</td>
 		<td>
 			собранные примеры и тесты, файлы
-			схем, тестовая база <a href"http://www.sqlite.org/">SQLite3</a>,
+			схем, тестовая база <a href="http://www.sqlite.org/">SQLite3</a>,
 			файлы <tt>.bat</tt> для удобного
 			запуска
 		</td>
@@ -136,7 +136,7 @@ Microsoft Windows, обычно распаковывается в папку
 			<tt>c:\yborm\include</tt>
 		</td>
 		<td>
-			заголовочные файлы для <a href"http://www.sqlite.org/">SQLite3</a>,
+			заголовочные файлы для <a href="http://www.sqlite.org/">SQLite3</a>,
 			а также:
 		</td>
 	</tr>
@@ -145,7 +145,7 @@ Microsoft Windows, обычно распаковывается в папку
 			<tt>c:\yborm\include\boost</tt>
 		</td>
 		<td>
-			- для включенной версии <a href"http://www.boost.org/">Boost</a>
+			- для включенной версии <a href="http://www.boost.org/">Boost</a>
 		</td>
 	</tr>
 	<tr>
@@ -153,7 +153,7 @@ Microsoft Windows, обычно распаковывается в папку
 			<tt>c:\yborm\include\cppunit</tt>
 		</td>
 		<td>
-			- для включенной версии <a href"http://sourceforge.net/apps/mediawiki/cppunit/">CppUnit</a>
+			- для включенной версии <a href="http://sourceforge.net/apps/mediawiki/cppunit/">CppUnit</a>
 		</td>
 	</tr>
 	<tr>
@@ -161,7 +161,7 @@ Microsoft Windows, обычно распаковывается в папку
 			<tt>c:\yborm\include\libxml</tt>
 		</td>
 		<td>
-			- для включенной версии <a href"http://www.xmlsoft.org/">LibXml2</a>
+			- для включенной версии <a href="http://www.xmlsoft.org/">LibXml2</a>
 		</td>
 	</tr>
 	<tr>
