@@ -3,10 +3,12 @@
 ORM is all about abstraction layers, so let's look at the layers from top to
 bottom.
 
+![](https://raw.githubusercontent.com/vnaydionov/yb-orm/master/doc/pics/SqlDriver.1.png)
+
 ## Session
 
-![](pics/SqlDriver.1.png)Like in many ORM solutions, the central role in
-YB.ORM workflow plays instance of `Yb::Session` class, which keeps track of
+Like in many ORM solutions, the central role in
+YB.ORM workflow plays an instance of `Yb::Session` class, which keeps track of
 all mapped objects. These objects may be created or deleted, get loaded or
 receive changes to their attributes. When there's a need to apply all changes
 to database, one calls `session.flush()`. This method issues sequences of SQL
