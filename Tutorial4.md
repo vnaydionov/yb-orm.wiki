@@ -122,7 +122,7 @@ Session log, SQLITE dialect is in use:
 
 After that there is a tree hierarchy like this:
 
-![](pics/tut4-tree.png)
+![](https://raw.githubusercontent.com/vnaydionov/yb-orm/master/doc/pics/tut4-tree.png)
 
 The code fragment below triggers the cascade deletion of the tree hierarchy:
 

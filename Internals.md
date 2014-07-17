@@ -54,7 +54,7 @@ loading.
 
 Some pics:
 
-![](pics/Internals.1.en.png)
+![](https://raw.githubusercontent.com/vnaydionov/yb-orm/master/doc/pics/Internals.1.en.png)
 
   
 
