@@ -48,8 +48,8 @@
 На данный момент, инструмент YB.ORM работает в средах Linux, Mac OS X и
 Windows. Сборка проверялась компиляторами [GCC](http://gcc.gnu.org/),
 [CLang](http://clang.llvm.org/), [MinGW](http://mingw.org/), [MSVC
-2008/2010](http://www.microsoft.com/visualstudio/), а также Borland C++
-Builder, см. [Инструкции по сборке](ru_Build).
+2013/2010/2008](http://www.microsoft.com/visualstudio/), см. [Инструкции по
+сборке](ru_Build).
 
 Вы можете собрать YB.ORM с вашим любимым тулкитом:
 [Boost](http://www.boost.org/), [Qt](http://qt-project.org/), или

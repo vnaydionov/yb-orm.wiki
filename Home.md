@@ -50,8 +50,8 @@ for Python. Some details of how it works are here:
 At the moment, YB.ORM tool works in Linux, Mac OS X and Windows. It can be
 built using the following compilers: [GCC](http://gcc.gnu.org/),
 [CLang](http://clang.llvm.org/), [MinGW](http://mingw.org/), [MSVC
-2008/2010](http://www.microsoft.com/visualstudio/), also Borland C++ Builder,
-see [Building Instructions](en_Build).
+2013/2010/2008](http://www.microsoft.com/visualstudio/), see [Building
+Instructions](en_Build).
 
 You can build YB.ORM library against your toolkit of choice:
 [Boost](http://www.boost.org/), [Qt](http://qt-project.org/), or
