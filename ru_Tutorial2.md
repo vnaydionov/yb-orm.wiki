@@ -1,24 +1,24 @@
-## Mapping related tables: one-to-many (tut2.cpp)
+## Отображение связи один-ко-многим (tut2.cpp)
 
-Let's take a look at _one-to-many_ kind of relationship, consider the example
-Client – Orders. One client may have zero or more orders in some accounting
-system, each order belongs to some client. Clients are stored in table
-`client_tbl`, while their orders are stored in table `order_tbl`.
+Рассмотрим связь _один-ко-многим_ на примере отношения Клиент — Заказы. У
+одного клиента может быть ноль или более заказов в некоторой учетной системе,
+при этом каждый заказ относится к какому-либо клиенту. Клиенты хранятся в
+таблице `client_tbl`, их заказы — в таблице `order_tbl`.
 
-At the SQL level this relationship can be expressed as having a _foreign key
-constraint_ on column `client_id` in the _child table_ `order_tbl` referencing
-column `id` in the _parent table_ `client_tbl`.
+На уровне SQL эту связь можно выразить так: на колонке `client_id` в т. н.
+_дочерней_ таблице `order_tbl` присутствует _ограничение внешнего ключа_,
+ссылающееся на колонку `id` в т. н. _родительской_ таблице `client_tbl`.
 
-At the ORM level such a relationship is represented by the objects'
-properties. An instance of a class that maps to the child table usually has an
-_object-reference property_, referencing the parent object. From the other
-side of the relationship, an instance of a class that maps to the parent table
-may have a _collection-of-objects property_ (which is sometimes called
-"backref"), to be able to iterate all over its children.
+На уровне ORM такая связь представляется свойствами объектов. Экземпляр
+класса, соответствующего дочерней таблице, обычно имеет _свойство-объектную
+ссылку_, которая ссылается на родительский объект. С другой стороны такого
+отношения, экземпляр класса, соответствующий родительской таблице, может иметь
+_свойство-коллекцию_ объектов (которая иногда называется "backref" \- обратная
+ссылка), чтобы иметь возможность просмотреть все свои дочерние объекты.
 
-First, let's define data schema with two classes `Client` and `Order`, mapped
-to two tables `client_tbl` and `order_tbl`. Also let's define the relationship
-between the classes.
+Вначале определим схему данных, содержащую два класса `Client` и `Order`,
+отображенные в две таблицы `client_tbl` и `order_tbl`. Отдельно опишем связь
+между ними.
 
     
     
@@ -52,13 +52,13 @@ between the classes.
         </relation>
     </schema>
 
-In the table definition of `order_tbl` the column `client_id` is defined to be
-a foreign key, it acts like a link between the tables. When there is only one
-such link between two tables, then there is no need to specify additional
-parameters in the element `<relation>`.
+В описании таблицы `order_tbl` указано, что колонка `client_id`, является
+внешним ключом, она играет роль ссылки. Когда между двумя таблицами существует
+ровно одна подобная связь, то при описании связи с помощью элемента
+`<relation>` нет необходимости в дополнительных указаниях.
 
-SQLite code for the definition above looks like this (see
-[Tutorial1](Tutorial1), how to use `yborm_gen` utility):
+Код SQLite для приведенной выше схемы (использование утилиты `yborm_gen` см. в
+[Tutorial1](ru_Tutorial1)) будет выглядеть так:
 
     
     
@@ -82,14 +82,12 @@ SQLite code for the definition above looks like this (see
         , FOREIGN KEY (client_id) REFERENCES client_tbl(id)
     );
 
-The following program uses the domain classes, generated from the XML
-description, see [Tutorial1](Tutorial1). The program creates the child
-object first and assigns some values to its fields, then it creates the parent
-object, and then it links the child to the parent. After all it stores the
-objects to the session and flushes them to the database committing transaction
-as well (`session.commit();`). Note, that these objects will be stored in
-proper sequence (first - parent, second - child), also note that the foreign
-key value is assigned automatically, as well as primary key values.
+Следующая программа использует доменные классы из приведенной выше схемы
+(использование утилиты `yborm_gen` см. в [Tutorial1](ru_Tutorial1)). Эта
+программа сначала создаёт дочерний объект, присваивает какие-то значения его
+полям, затем она создаёт родительский объект, потом она связывает дочерний
+объект с родительским. В конце она сохраняет объекты в сессии и записывает их
+в базу, завершая транзакцию (`session.commit();`).
 
     
     
@@ -128,22 +126,22 @@ key value is assigned automatically, as well as primary key values.
         return 0;
     }
 
-Here you can see that linking a child (`Order` class) to a parent (`Client`
-class) looks like an assignment (`order->owner = client;`). Also, this example
-operates on the domain classes in a different way than it was seen in
-[Tutorial1](Tutorial1). A kind of smart pointers
-`<DomainClass>::Holder` is used here to implement the nested or recurrent
-object references. That is, all the object-properties are implemented using
-`<DomainClass>::Holder` classes, and therefore they must be dereferenced using
-an arrow (`->`), and not a dot (`.`).
+В этом примере видно, что связывание дочернего (класс `Order`) объекта с
+родительским (класс `Client`) выглядит как присваивание (`order->owner =
+client;`). Однако, этот пример оперирует с объектами доменных классов не
+напрямую, как в [Tutorial1](ru_Tutorial1), вместо этого используются
+классы `<DomainClass>::Holder`, которые необходимы для реализации вложенных и
+рекурсивных объектных ссылок. То есть, все свойства-объектные ссылки
+реализованы с использованием классов `<DomainClass>::Holder`, а для их
+разыменования нужно использовать стрелочку (`->`), а не точку (`.`).
 
-Let's compile the example:
+Компилируем пример:
 
     
     
     $ c++ -I. -I$YBORM_ROOT/include/yb -o tut2 tut2.cpp domain/Client.cpp domain/Order.cpp -L$YBORM_ROOT/lib -lybutil -lyborm
 
-And then run it:
+Запускаем на выполнение:
 
     
     
@@ -156,8 +154,8 @@ And then run it:
     Client's orders count: 1
     <order><id>2</id><owner><id>2</id><dt>2014-06-01T17:25:32</dt><name>Petya</name><email>pet@ya.ru</email><budget is_null="1"/></owner><dt>2014-06-01T17:25:17</dt><memo is_null="1"/><total-sum>45.67</total-sum><paid-sum>0</paid-sum><paid-dt is_null="1"/></order>
 
-If we would trace the SQL operators, performing the same steps as in
-[Tutorial1](Tutorial1), we could see the following:
+Если проследить операторы SQL, включив журнал сообщений по примеру
+[Tutorial1](ru_Tutorial1), то увидим следующие подробности:
 
     
     
@@ -188,27 +186,26 @@ If we would trace the SQL operators, performing the same steps as in
     14-06-01 17:25:32.396 31927/31927 DEBG sql: fetch: ID='2' DT='2014-06-01T17:25:32' NAME='Petya' EMAIL='pet@ya.ru' BUDGET=NULL 
     14-06-01 17:25:32.396 31927/31927 DEBG sql: fetch: no more rows
 
-Note the correct sequence of insertion (first – parent, second – child). This
-is achieved by doing the topological sort on the graph of objects. The value
-of foreign key is assigned automatically, as well as the values of primary
-keys.
+Обратите внимание, что объекты вставлены в корректной последовательности
+(первым — родительский, вторым — дочерний), так как используется
+топологическая сортировка графа зависимых объектов. Значение внешнего ключа
+будет присвоено автоматически, так же как и значения первичных ключей.
 
-On linking these objects using an assignment we can see that the `orders`
-collection of the corresponding instance of `Client` class gets altered as
-well. This is because both `client->orders` and `order->owner` properties
-share the same internal object `RelationObject`. The same effect could be
-achieved if we would insert into the collection-property. Let's change the
-assignment at the child object side
+При связывании объектов с помощью присваивания происходит и изменение
+коллекции `orders` в соответствующем экземпляре класса `Client`. Дело в том,
+что оба свойства `client->orders` и `order->owner` используют один и тот же
+внутренний объект `RelationObject`. Можно добиться такого же эффекта вставкой
+в свойство-коллекцию. Заменяем присваивание со стороны подчиненного объекта
 
     
     
         order->owner = client;
 
-to the insertion into the collection-property at the parent object side
+на вставку в коллекцию со стороны главного объекта
 
     
     
         client->orders.insert(*order);
 
-These two lines do exactly the same thing.
+Можно увидеть, что оба эти варианта абсолютно равносильны.
 

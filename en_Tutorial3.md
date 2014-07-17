@@ -1,6 +1,6 @@
 ## Querying objects (tut3.cpp)
 
-We'll use the data schema from [Tutorial2](Tutorial2) "Mapping related
+We'll use the data schema from [Tutorial2](en_Tutorial2) "Mapping related
 tables: one-to-many". There are two tables: Clients (`client_tbl`) and Orders
 (`order_tbl`), one client is supposed to have zero or more orders. Let's
 define the tables, their mapping to classes and their relationship in an XML

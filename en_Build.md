@@ -44,10 +44,10 @@ there is the following folder layout:
 <table>
 	<tr>
 		<th>
-			<b>Path</b>
+            <strong>Path</strong>
 		</th>
 		<th>
-			<b>Description</b>
+            <strong>Description</strong>
 		</th>
 	</tr>
 	<tr>
@@ -65,7 +65,8 @@ there is the following folder layout:
 		<td>
 			<ul>
 				<li><tt>.dll</tt>-files of the library, e. g.
-				<tt>ybutil.dll</tt>, <tt>yborm.dll</tt>.
+                <strong><tt>ybutil.dll</tt></strong>,
+                <strong><tt>yborm.dll</tt></strong>.
 				<li><tt>.dll</tt>-files that this build may
 				depend on: <tt>boost_date_time</tt>,
 				<tt>boost_thread</tt>, <tt>cppunit</tt>,
@@ -76,9 +77,9 @@ there is the following folder layout:
 				<tt>xmllint.exe</tt>, <tt>xsltproc.exe</tt>,
 				<tt>sqlite3.exe</tt> 
 				
-				<li>code-generation utility: <b><tt>yborm_gen.exe</tt></b>
+				<li>code-generation utility: <strong><tt>yborm_gen.exe</tt></strong>
 								
-				<li>environment configuration: <b><tt>yborm_env.bat</tt></b>
+				<li>environment configuration: <strong><tt>yborm_env.bat</tt></strong>
 			</ul>
 		</td>
 	</tr>
@@ -119,7 +120,7 @@ there is the following folder layout:
 			<tt>c:\yborm\examples</tt>
 		</td>
 		<td>
-			compiled examples and tests, schema files, test <a href="http://www.sqlite.org/">SQLite3</a>
+			compiled examples and tests, schema files, test <a href"http://www.sqlite.org/">SQLite3</a>
 			database, convenience <tt>.bat</tt>-files
 		</td>
 	</tr>
@@ -128,7 +129,7 @@ there is the following folder layout:
 			<tt>c:\yborm\include</tt>
 		</td>
 		<td>
-			header files for <a href="http://www.sqlite.org/">SQLite3</a>
+			header files for <a href"http://www.sqlite.org/">SQLite3</a>
 			and also:
 		</td>
 	</tr>
@@ -137,7 +138,7 @@ there is the following folder layout:
 			<tt>c:\yborm\include\boost</tt>
 		</td>
 		<td>
-			- for <a href="http://www.boost.org/">Boost</a> version bundled
+			- for <a href"http://www.boost.org/">Boost</a> version bundled
 		</td>
 	</tr>
 	<tr>
@@ -145,7 +146,7 @@ there is the following folder layout:
 			<tt>c:\yborm\include\cppunit</tt>
 		</td>
 		<td>
-			- for <a href="http://sourceforge.net/apps/mediawiki/cppunit/">CppUnit</a>
+			- for <a href"http://sourceforge.net/apps/mediawiki/cppunit/">CppUnit</a>
 			version bundled
 		</td>
 	</tr>
@@ -154,7 +155,7 @@ there is the following folder layout:
 			<tt>c:\yborm\include\libxml</tt>
 		</td>
 		<td>
-			- for <a href="http://www.xmlsoft.org/">LibXml2</a> version
+			- for <a href"http://www.xmlsoft.org/">LibXml2</a> version
 			bundled
 		</td>
 	</tr>
@@ -163,7 +164,7 @@ there is the following folder layout:
 			<tt>c:\yborm\include\yb</tt>
 		</td>
 		<td>
-			- <b>YB.ORM header files</b>
+			- <strong>YB.ORM header files</strong>
 		</td>
 	</tr>
 	<tr>
@@ -172,8 +173,8 @@ there is the following folder layout:
 		</td>
 		<td>
 			YB.ORM static libraries, in case of static build, or import
-			libraries, if dynamic: <b><tt>ybutil.lib</tt></b>,
-            <b><tt>yborm.lib</tt></b> (<tt>.a</tt>-files
+			libraries, if dynamic: <strong><tt>ybutil.lib</tt></strong>,
+			<strong><tt>yborm.lib</tt></strong> (or <tt>.a</tt>-files
 			for MinGW); also here: import libraries for YB.ORM dependencies
 		</td>
 	</tr>
@@ -206,19 +207,39 @@ run `make` command. After build is successfully completed the new libraries,
 headers, examples and code generation utility replace old ones in
 corresponding folders. Below are the prerequisites for the rebuild process.
 
-Build system:
-
-CMake 2.8 installed, accessible via environment variable `PATH`
-
-Compiler:
-
-MinGW GCC 4.4.0, MS Visual C++ 2013, 2010, 2008, or whatever the package was
-built with
-
-Qt SDK:
-
-tested with Qt4.8, required only for Qt-enabled build, see the note above,
-where to get the "right" version of MinGW.
+<table>
+	<tr>
+		<td>
+			Build system: 
+			
+		</td>
+		<td>
+			CMake 2.8 installed, accessible via environment variable <tt>PATH</tt>
+						
+		</td>
+	</tr>
+	<tr>
+		<td>
+			Compiler: 
+			
+		</td>
+		<td>
+			MinGW GCC 4.4.0, MS Visual C++ 2013, 2010, 2008, or whatever
+			the package was built with
+		</td>
+	</tr>
+	<tr>
+		<td>
+			Qt SDK: 
+			
+		</td>
+		<td>
+			tested with Qt4.8, required only for Qt-enabled build, see the
+			note above, where to get the &quot;right&quot; version of MinGW. 
+			
+		</td>
+	</tr>
+</table>
 
 Make sure you specified proper toolkit mode (with or without Qt) and also set
 `PATH` to your compiler and Qt SDK in file **`\bin\yborm_env.bat`**.
@@ -331,25 +352,58 @@ Download CMake 2.8 from here:
 
 You can pass parameters to CMake, here are some examples:
 
--G "NMake Makefiles"
-
-what kind of Makefiles to generate
-
--D USE_QT4:BOOL=ON 
-
-build with Qt
-
--D CMAKE_INSTALL_PREFIX=c:/yborm 
-
-set installation prefix
-
--D SOCI_INCLUDEDIR:PATH=c:/work/soci-3.2.1/include/soci 
-
-SOCI include directory
-
--D SOCI_LIBS:FILEPATH=c:/work/soci-3.2.1/lib/libsoci_core.lib 
-
-SOCI library file
+<table>
+	<tr>
+		<td>
+			-G &quot;NMake Makefiles&quot; 
+			
+		</td>
+		<td>
+			what kind of Makefiles to generate 
+			
+		</td>
+	</tr>
+	<tr>
+		<td>
+			-D USE_QT4:BOOL=ON 
+			
+		</td>
+		<td>
+			build with Qt 
+			
+		</td>
+	</tr>
+	<tr>
+		<td>
+			-D CMAKE_INSTALL_PREFIX=c:/yborm 
+			
+		</td>
+		<td>
+			set installation prefix 
+			
+		</td>
+	</tr>
+	<tr>
+		<td>
+			-D SOCI_INCLUDEDIR:PATH=c:/work/soci-3.2.1/include/soci 
+			
+		</td>
+		<td>
+			SOCI include directory 
+			
+		</td>
+	</tr>
+	<tr>
+		<td>
+			-D SOCI_LIBS:FILEPATH=c:/work/soci-3.2.1/lib/libsoci_core.lib 
+			
+		</td>
+		<td>
+			SOCI library file 
+			
+		</td>
+	</tr>
+</table>
 
 # Setting up test database
 

@@ -12,9 +12,9 @@ platforms, support most major relational DataBase Management Systems (DBMS).
 
 Typical usage scenario is the following:
 
-* Describe your database schema i.e. tables with their columns and relationships between tables in [simple XML-based format](XmlFormat). 
+* Describe your database schema i.e. tables with their columns and relationships between tables in [simple XML-based format](en_XmlFormat). 
 
-* Use the code generation tool provided to produce C++ domain classes for your tables (see [Tutorial1](Tutorial1)). 
+* Use the code generation tool provided to produce C++ domain classes for your tables (see [Tutorial1](en_Tutorial1)). 
 
 * Add your application-specific logic to the classes. 
 
@@ -26,11 +26,11 @@ Typical usage scenario is the following:
 
     * create new objects or delete existing objects; 
 
-    * query objects from database, using object-based queries (see [Tutorial3](Tutorial3)); 
+    * query objects from database, using object-based queries (see [Tutorial3](en_Tutorial3)); 
 
     * modify existing objects by just assignment to objects' fields; 
 
-    * link and unlink objects to/from each other using relations (see [Tutorial2](Tutorial2)); 
+    * link and unlink objects to/from each other using relations (see [Tutorial2](en_Tutorial2)); 
 
     * serialize your objects into XML and JSON. 
 
@@ -40,7 +40,7 @@ Application Architecture" by Martin Fawler. Such patterns as "Lazy Load",
 inspired by the power of [Hibernate](http://www.hibernate.org/) framework for
 Java, and especially by the design of [SQLAlchemy](http://www.sqlalchemy.org/)
 for Python. Some details of how it works are here:
-[Internals](Internals).
+[Internals](en_Internals).
 
 ## STATUS
 
@@ -48,7 +48,7 @@ At the moment, YB.ORM tool works in Linux, Mac OS X and Windows. It can be
 built using the following compilers: [GCC](http://gcc.gnu.org/),
 [CLang](http://clang.llvm.org/), [MinGW](http://mingw.org/), [MSVC
 2008/2010](http://www.microsoft.com/visualstudio/), also Borland C++ Builder,
-see [Building Instructions](Build).
+see [Building Instructions](en_Build).
 
 You can build YB.ORM library against your toolkit of choice:
 [Boost](http://www.boost.org/), [Qt](http://qt-project.org/), or
@@ -71,12 +71,12 @@ these options:
 * there is native driver for SQLite. 
 
 Optionally, use connection pooling the library provides. Look here for
-details: [Connecting to database](SqlDriver).
+details: [Connecting to database](en_SqlDriver).
 
 The basic functionality of YB.ORM was tested on several little projects, and
 proved to be usable. Keep in mind, that the tool is under development and its
 API may change between releases. Some interesting features are still to be
-implemented (see [ToDo](ToDo) list).
+implemented (see [ToDo](en_ToDo) list).
 
 ## AUTHORS
 
