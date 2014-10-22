@@ -73,9 +73,15 @@ necessary.
     
     
         auto_ptr<SqlConnection> conn(
-            new SqlConnection("mysql://test1_usr:test1_pwd@test1_db"));
+            new SqlConnection("mysql+odbc://test1_usr:test1_pwd@test1_dsn"));
         Engine engine(Engine::READ_WRITE, conn);
         Session session(init_schema(), &engine);
+
+For sake of brevity the same can be done in one step:
+
+    
+    
+        Session session(init_schema(), "mysql+odbc://test1_usr:test1_pwd@test1_dsn");
 
 And now to some querying examples. **The simplest case: fetch an object by its
 primary key.** To do this just construct your domain class object with a
@@ -145,6 +151,32 @@ for given client.**
     SELECT order_tbl.id, order_tbl.client_id, order_tbl.dt, order_tbl.memo, order_tbl.total_sum,
      order_tbl.paid_sum, order_tbl.paid_dt 
     FROM order_tbl WHERE order_tbl.client_id = ?) X
+
+Sometimes it is necessary to implement a pager over a result set, to achieve
+this we need only a slice of the original result set. `QueryObj` has got
+method `range()` for this purpose. It will modify the query in a way
+compatible with selected SQL dialect. The first argument sets the starting
+item position (numbered from 0), the second – ending item position (not
+included in the range). **Example: a pager over client's orders, show items
+from 30 to 39 inclusive.**
+
+    
+    
+        DomainResultSet<Order> rs = query<Order>(session)
+          .filter_by(Order::c.client_id == 32738)
+          .order_by(Order::c.dt)
+          .range(30, 40).all();
+        BOOST_FOREACH(Order order, rs) {
+          cout << order.id << ",";
+        }
+    SQL:
+    SELECT order_tbl.id, order_tbl.client_id, order_tbl.dt, order_tbl.memo, 
+     order_tbl.total_sum, order_tbl.paid_sum, order_tbl.paid_dt 
+    FROM order_tbl WHERE (order_tbl.client_id = ?)
+    ORDER BY order_tbl.dt
+    LIMIT ? OFFSET ?
+    params: (32738, 10, 30)
+    
 
 Sometimes we need more complicated queries involving table joined using
 foreign keys. In YB.ORM library we may pass as a parameter to the template

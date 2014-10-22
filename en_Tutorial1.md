@@ -6,6 +6,8 @@ users all steps are basically the same, but paths and compiler command line
 options may vary. Let's assume that the root of your installation of YB.ORM is
 pointed to by the environment variable `YBORM_ROOT`.
 
+**Note:** there's a new in-line style for mapping declarations is available, look at [TutorialDecl](en_TutorialDecl).
+
 First, describe your data schema in a simple XML format and save it into file
 named `tut1.xml` in your working directory. In the example below we define one
 table `client_tbl`, and one corresponding class `Client`.
@@ -64,11 +66,8 @@ synchronization the object is assigned an ID. Save the following example into
     #include "domain/Client.h"
     int main()
     {
-        std::auto_ptr<Yb::SqlConnection> conn(new Yb::SqlConnection(
-                "sqlite+sqlite://./tut1.sqlite"));
-        Yb::Engine engine(Yb::Engine::READ_WRITE, conn);
         Yb::init_schema();
-        Yb::Session session(Yb::theSchema(), &engine);
+        Yb::Session session(Yb::theSchema(), "sqlite+sqlite://./tut1.sqlite");
         Domain::Client client;
         std::string name, email, budget;
         std::cout << "Enter name, email, budget:\n";
@@ -78,9 +77,8 @@ synchronization the object is assigned an ID. Save the following example into
         client.budget = Yb::Decimal(budget);
         client.dt = Yb::now();
         client.save(session);
-        session.flush();
-        std::cout << "New client: " << client.id.value() << std::endl;
-        engine.commit();
+        session.commit();
+        std::cout << "New client: " << client.id << std::endl;
         return 0;
     }
 
@@ -140,9 +138,10 @@ thrown.
 
     
     
-        Yb::Engine engine(Yb::Engine::READ_WRITE, conn);
         Yb::init_schema();
-        **engine.create_schema(Yb::theSchema(), false);**
+        Yb::Session session(Yb::theSchema(), "sqlite+sqlite://./tut1.sqlite");
+     **   session.create_schema(true);**
+    
 
 Let's run the example and look at the result. Note, if we have used an YB.ORM
 build with dynamic libraries we may have to add the `lib` directory to the
@@ -177,13 +176,10 @@ logging facility. Make the following modifications to your code `tut1.cpp`:
     int main()
     {
     **    Yb::LogAppender appender(std::cerr);**
-        std::auto_ptr<Yb::SqlConnection> conn(new Yb::SqlConnection(
-                "sqlite+sqlite://./tut1.sqlite"));
-        Yb::Engine engine(Yb::Engine::READ_WRITE, conn);
-    **    engine.set_logger(Yb::ILogger::Ptr(new Yb::Logger(&appender)));**
-    **    engine.set_echo(true);**
         Yb::init_schema();
-        Yb::Session session(Yb::theSchema(), &engine);
+        Yb::Session session(Yb::theSchema(), "sqlite+sqlite://./tut1.sqlite");
+    **    session.set_logger(Yb::ILogger::Ptr(new Yb::Logger(&appender)));**
+    
 
 Let's compile and run it again, this must reveal the details of interaction
 with the DB, in this case it's SQLite:

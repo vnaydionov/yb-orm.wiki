@@ -75,6 +75,13 @@
         Engine engine(Engine::READ_WRITE, conn);
         Session session(init_schema(), &engine);
 
+Для краткости, в один из конструкторов `Session`, можно также передать строку
+параметров для подключения.
+
+    
+    
+        Session session(init_schema(), "mysql+odbc://test1_usr:test1_pwd@test1_dsn");
+
 Рассмотрим несколько примеров запросов. **Простейший случай: выбрать объект по
 его первичному ключу**. Для этого можно просто сконструировать доменный объект
 с параметром-первичным ключом. Этот доменный объект автоматически подгрузит
@@ -144,6 +151,32 @@
     SELECT order_tbl.id, order_tbl.client_id, order_tbl.dt, order_tbl.memo, order_tbl.total_sum,
      order_tbl.paid_sum, order_tbl.paid_dt 
     FROM order_tbl WHERE order_tbl.client_id = ?) X
+
+Часто бывает необходимо реализовать механизм прокрутки страниц, для этого
+нужно получить не весь результат запроса, в только строки для показа на
+определенной странице. У объекта `QueryObj` можно вызвать метод `range()`.
+Этот метод модифицирует запрос с учетом специфики текущего диалекта SQL.
+Первый параметр указывает начальную позицию диапазона (элементы нумеруются с
+0), второй элемент — конечную позицию (не включается). **Пример: пейджер по
+пользовательским заказам, вывести элементы с 30 по 39.**
+
+    
+    
+        DomainResultSet<Order> rs = query<Order>(session)
+          .filter_by(Order::c.client_id == 32738)
+          .order_by(Order::c.dt)
+          .range(30, 40).all();
+        BOOST_FOREACH(Order order, rs) {
+          cout << order.id << ",";
+        }
+    SQL:
+    SELECT order_tbl.id, order_tbl.client_id, order_tbl.dt, order_tbl.memo, 
+     order_tbl.total_sum, order_tbl.paid_sum, order_tbl.paid_dt 
+    FROM order_tbl WHERE (order_tbl.client_id = ?)
+    ORDER BY order_tbl.dt
+    LIMIT ? OFFSET ?
+    params: (32738, 10, 30)
+    
 
 Иногда бывают нужны более сложные запросы, включающие связки таблиц по
 внешнему ключу. В YB.ORM параметром шаблонной функции `query<R>()` может быть

@@ -6,6 +6,8 @@ FreeBSD, Mac OS X или Cygwin для Windows — подойдут. Для по
 отличаться. Будем считать, что переменная среды `YBORM_ROOT` указывает на
 корень вашей установки YB.ORM.
 
+**Замечание:** доступен новый встроенный формат описания отображения, см. [TutorialDecl](ru_TutorialDecl).
+
 Для начала нужно описать структуру таблиц в простом формате XML и сохранить ее
 под именем `tut1.xml` в вашей рабочей папке. В приведенной ниже схеме описана
 одна таблица `client_tbl`, ей соответствует класс `Client`.
@@ -62,11 +64,8 @@ FreeBSD, Mac OS X или Cygwin для Windows — подойдут. Для по
     #include "domain/Client.h"
     int main()
     {
-        std::auto_ptr<Yb::SqlConnection> conn(new Yb::SqlConnection(
-                "sqlite+sqlite://./tut1.sqlite"));
-        Yb::Engine engine(Yb::Engine::READ_WRITE, conn);
         Yb::init_schema();
-        Yb::Session session(Yb::theSchema(), &engine);
+        Yb::Session session(Yb::theSchema(), "sqlite+sqlite://./tut1.sqlite");
         Domain::Client client;
         std::string name, email, budget;
         std::cout << "Enter name, email, budget:\n";
@@ -76,9 +75,8 @@ FreeBSD, Mac OS X или Cygwin для Windows — подойдут. Для по
         client.budget = Yb::Decimal(budget);
         client.dt = Yb::now();
         client.save(session);
-        session.flush();
-        std::cout << "New client: " << client.id.value() << std::endl;
-        engine.commit();
+        session.commit();
+        std::cout << "New client: " << client.id << std::endl;
         return 0;
     }
 
@@ -137,9 +135,10 @@ FreeBSD, Mac OS X или Cygwin для Windows — подойдут. Для по
 
     
     
-        Yb::Engine engine(Yb::Engine::READ_WRITE, conn);
         Yb::init_schema();
-        **engine.create_schema(Yb::theSchema(), false);**
+        Yb::Session session(Yb::theSchema(), "sqlite+sqlite://./tut1.sqlite");
+     **   session.create_schema(true);**
+    
 
 Давайте запустим пример и посмотрим на результат. Замечание: если используется
 сборка YB.ORM в виде динамических библиотек, то, вероятно, потребуется
@@ -175,13 +174,10 @@ FreeBSD, Mac OS X или Cygwin для Windows — подойдут. Для по
     int main()
     {
     **    Yb::LogAppender appender(std::cerr);**
-        std::auto_ptr<Yb::SqlConnection> conn(new Yb::SqlConnection(
-                "sqlite+sqlite://./tut1.sqlite"));
-        Yb::Engine engine(Yb::Engine::READ_WRITE, conn);
-    **    engine.set_logger(Yb::ILogger::Ptr(new Yb::Logger(&appender)));**
-    **    engine.set_echo(true);**
         Yb::init_schema();
-        Yb::Session session(Yb::theSchema(), &engine);
+        Yb::Session session(Yb::theSchema(), "sqlite+sqlite://./tut1.sqlite");
+    **    session.set_logger(Yb::ILogger::Ptr(new Yb::Logger(&appender)));**
+    
 
 Скомпилируем и выполним опять, это откроет кучу подробностей взаимодействия с
 базой данных, в данном случае с SQLite:
